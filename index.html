@@ -309,6 +309,15 @@
       flex-direction: column;
       gap: 10px;
     }
+    .card-older {
+      opacity: 0.82;
+      border-style: dashed;
+    }
+    .badge-older {
+      background: var(--surface-soft);
+      color: var(--text-sub);
+      border: 1px solid var(--border);
+    }
     .card-top {
       display: flex;
       justify-content: space-between;
@@ -668,7 +677,7 @@
     <main class="cards" id="cardsContainer"></main>
 
     <footer>
-      自動生成日時: 2026-12-30 13:06 ｜ 毎日自動更新（自動更新）
+      自動生成日時: 2026-12-30 13:31 ｜ 毎日自動更新
     </footer>
   </div>
 
@@ -723,7 +732,7 @@
     const THEME_KEY = "x_collector_theme_v1";
 
     let state = {
-      reportId: REPORTS.length ? REPORTS[0].id : "ALL",
+      reportId: "ALL",
       category: "すべて",
       minScore: 0,
       query: "",
@@ -981,7 +990,10 @@
         hlBox.style.display = "none";
       }
 
-      return list.filter((it) => {
+      const latestReportDate = REPORTS.length ? REPORTS[0].date : new Date().toISOString().slice(0, 10);
+      const refMs = Date.parse(latestReportDate + "T00:00:00Z");
+
+      const filtered = list.filter((it) => {
         if (state.category !== "すべて" && it.category !== state.category) return false;
         if (it.practicality_score < state.minScore) return false;
         if (state.onlyBookmarks && !state.bookmarks.has(it.post_url)) return false;
@@ -994,7 +1006,25 @@
           if (!hay.includes(state.query)) return false;
         }
         return true;
+      }).map((it) => {
+        const dStr = it._reportDate || it.posted_date || latestReportDate;
+        const itemMs = Date.parse(dStr + "T00:00:00Z");
+        const ageDays = Number.isFinite(refMs) && Number.isFinite(itemMs)
+          ? Math.floor((refMs - itemMs) / 86400000)
+          : 0;
+        return { ...it, _isOlder: ageDays >= 3, _ageDays: ageDays };
       });
+
+      // 直近3日以内を上位、3日以上前を下位に配置し、それぞれの中でスコア降順(★5→★4→★3)→日付降順
+      filtered.sort((a, b) => {
+        if (a._isOlder !== b._isOlder) return a._isOlder ? 1 : -1;
+        if (b.practicality_score !== a.practicality_score) return b.practicality_score - a.practicality_score;
+        const da = a._reportDate || a.posted_date || "";
+        const db = b._reportDate || b.posted_date || "";
+        return db.localeCompare(da);
+      });
+
+      return filtered;
     }
 
     function render() {
@@ -1031,13 +1061,14 @@
         const glossaryItems = buildItemGlossary(it);
 
         return `
-          <article class="card">
+          <article class="card ${it._isOlder ? "card-older" : ""}">
             <div class="card-top">
               <div class="badges">
                 <span class="badge ${scoreCls}">★${it.practicality_score}</span>
                 <span class="badge ${catCls}">${escapeHtml(it.category)}</span>
                 <span class="badge ${repro.cls}">${repro.text}</span>
                 <span class="badge badge-cost">💰 ${escapeHtml(it.cost_access)}</span>
+                ${it._isOlder ? `<span class="badge badge-older">🕒 ${it._ageDays}日前</span>` : ""}
               </div>
             </div>
 
