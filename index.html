@@ -509,6 +509,60 @@
       text-align: center;
       color: var(--text-sub);
     }
+    /* AI Paste Panel */
+    .result-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .ai-panel {
+      background: var(--surface);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+    .ai-panel.open { display: block; }
+    .ai-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .ai-panel-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--primary);
+    }
+    .ai-textarea {
+      width: 100%;
+      min-height: 180px;
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      line-height: 1.55;
+      resize: vertical;
+    }
+    .btn-ai {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+    .btn-ai.copied {
+      background: var(--accent-green-bg);
+      color: var(--accent-green);
+      border-color: rgba(5, 150, 105, 0.35);
+    }
+
     footer {
       margin-top: 28px;
       text-align: center;
@@ -593,13 +647,28 @@
 
     <div class="result-bar">
       <span id="resultCount">読み込み中...</span>
-      <button class="chip" id="bookmarkFilterBtn" type="button">🔖 あとで試すのみ (0)</button>
+      <div class="result-actions">
+        <button class="chip" id="aiCopyAllBtn" type="button">🤖 表示中をAI用にコピー</button>
+        <button class="chip" id="aiTogglePanelBtn" type="button">📋 AI用テキストを表示</button>
+        <button class="chip" id="bookmarkFilterBtn" type="button">🔖 あとで試すのみ (0)</button>
+      </div>
     </div>
+
+    <section class="ai-panel" id="aiPanel" aria-label="AI貼り付け用テキスト">
+      <div class="ai-panel-head">
+        <span class="ai-panel-title">🤖 AI（Gemini / ChatGPT / Claude等）貼り付け用テキスト</span>
+        <div class="result-actions">
+          <button class="chip active" id="aiPanelCopyBtn" type="button">📋 まとめてコピー</button>
+          <button class="chip" id="aiPanelCloseBtn" type="button">✕ 閉じる</button>
+        </div>
+      </div>
+      <textarea id="aiTextarea" class="ai-textarea" readonly></textarea>
+    </section>
 
     <main class="cards" id="cardsContainer"></main>
 
     <footer>
-      自動生成日時: 2026-12-30 12:34 ｜ 毎日自動更新（自動更新）
+      自動生成日時: 2026-12-30 13:06 ｜ 毎日自動更新（自動更新）
     </footer>
   </div>
 
@@ -695,6 +764,58 @@
         .replace(/"/g, "&quot;");
     }
 
+    function formatItemForAI(it, idx) {
+      const num = typeof idx === "number" ? `${idx + 1}. ` : "";
+      const tools = (it.tools || []).join(", ");
+      const lines = [
+        `${num}【★${it.practicality_score} / ${it.category}】${it.title}（${it.author} / ${it.posted_date}）`,
+        `- 関連ツール・条件: ${tools || "なし"} / ${it.cost_access} / 再現度:${it.reproducibility}`,
+      ];
+      if (it.beginner_use_case) lines.push(`- 用途: ${it.beginner_use_case}`);
+      lines.push(`- 要約: ${it.summary}`);
+      lines.push(`- ポイント: ${it.key_takeaway}`);
+      if (it.action_item) lines.push(`- 試すこと: ${it.action_item}`);
+      lines.push(`- URL: ${it.post_url}`);
+      return lines.join("\n");
+    }
+
+    function formatListForAI(items) {
+      if (!items.length) return "（該当する記事がありません）";
+      const header = [
+        "以下はXから自動収集・厳選した最新のAI・開発トピック一覧です。",
+        "この内容をもとに、質問への回答・深掘り調査・自分の作業への取り入れ方の提案をお願いします。",
+        "",
+      ].join("\n");
+      return header + items.map((it, i) => formatItemForAI(it, i)).join("\n\n");
+    }
+
+    async function copyText(text, btnEl, defaultLabel) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        if (btnEl) {
+          btnEl.textContent = "✅ コピーしました！";
+          btnEl.classList.add("copied");
+          setTimeout(() => {
+            btnEl.textContent = defaultLabel;
+            btnEl.classList.remove("copied");
+          }, 1800);
+        }
+      } catch (e) {
+        alert("コピーに失敗しました。「AI用テキストを表示」から手動でコピーしてください。");
+      }
+    }
+
     function buildItemGlossary(it) {
       const list = [];
       const seen = new Set();
@@ -776,6 +897,40 @@
         render();
       });
 
+      const aiPanel = document.getElementById("aiPanel");
+      const aiTextarea = document.getElementById("aiTextarea");
+      const aiCopyAllBtn = document.getElementById("aiCopyAllBtn");
+      const aiTogglePanelBtn = document.getElementById("aiTogglePanelBtn");
+      const aiPanelCopyBtn = document.getElementById("aiPanelCopyBtn");
+      const aiPanelCloseBtn = document.getElementById("aiPanelCloseBtn");
+
+      aiCopyAllBtn.addEventListener("click", () => {
+        const items = getActiveItems();
+        const text = formatListForAI(items);
+        aiTextarea.value = text;
+        copyText(text, aiCopyAllBtn, "🤖 表示中をAI用にコピー");
+      });
+
+      aiTogglePanelBtn.addEventListener("click", () => {
+        const willOpen = !aiPanel.classList.contains("open");
+        aiPanel.classList.toggle("open", willOpen);
+        if (willOpen) {
+          aiTextarea.value = formatListForAI(getActiveItems());
+          aiTogglePanelBtn.classList.add("active");
+        } else {
+          aiTogglePanelBtn.classList.remove("active");
+        }
+      });
+
+      aiPanelCopyBtn.addEventListener("click", () => {
+        copyText(aiTextarea.value, aiPanelCopyBtn, "📋 まとめてコピー");
+      });
+
+      aiPanelCloseBtn.addEventListener("click", () => {
+        aiPanel.classList.remove("open");
+        aiTogglePanelBtn.classList.remove("active");
+      });
+
       const categories = ["すべて", ...Object.keys(CATEGORY_PURPOSE)];
       const chipWrap = document.getElementById("categoryChips");
       categories.forEach((cat) => {
@@ -847,6 +1002,10 @@
       const container = document.getElementById("cardsContainer");
       const countEl = document.getElementById("resultCount");
       countEl.textContent = `表示中: ${items.length}件`;
+      const aiPanel = document.getElementById("aiPanel");
+      if (aiPanel && aiPanel.classList.contains("open")) {
+        document.getElementById("aiTextarea").value = formatListForAI(items);
+      }
 
       if (!items.length) {
         container.innerHTML = `
@@ -925,6 +1084,9 @@
                 投稿者: <strong>${escapeHtml(it.author)}</strong>（${escapeHtml(it.posted_date)} / ${escapeHtml(it.source_type)}）
               </div>
               <div class="card-actions">
+                <button type="button" class="btn btn-ai" data-ai-copy="${escapeHtml(it.post_url)}">
+                  🤖 AI用コピー
+                </button>
                 <button type="button" class="btn btn-bookmark ${isSaved ? "saved" : ""}" data-url="${escapeHtml(it.post_url)}">
                   ${isSaved ? "🔖 保存済み" : "🔖 あとで試す"}
                 </button>
@@ -947,6 +1109,16 @@
           }
           saveBookmarks();
           render();
+        });
+      });
+
+      container.querySelectorAll("[data-ai-copy]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const url = btn.getAttribute("data-ai-copy");
+          const found = items.find((x) => x.post_url === url);
+          if (!found) return;
+          const text = "以下のAI・開発トピックについて詳しく解説・活用法を提案してください。\n\n" + formatItemForAI(found);
+          copyText(text, btn, "🤖 AI用コピー");
         });
       });
     }
