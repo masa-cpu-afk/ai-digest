@@ -16,14 +16,18 @@
       --primary: #2563eb;
       --primary-soft: #eff6ff;
       --primary-border: #bfdbfe;
-      --accent-amber: #d97706;
+      --accent-amber: #b45309;
       --accent-amber-bg: #fffbeb;
-      --accent-green: #059669;
+      --accent-amber-border: #fde68a;
+      --accent-green: #047857;
       --accent-green-bg: #ecfdf5;
       --accent-red: #dc2626;
       --accent-red-bg: #fef2f2;
-      --accent-purple: #7c3aed;
+      --accent-purple: #6d28d9;
       --accent-purple-bg: #f5f3ff;
+      --accent-teal: #0f766e;
+      --accent-teal-bg: #f0fdfa;
+      --accent-teal-border: #99f6e4;
       --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
       --radius: 16px;
     }
@@ -40,12 +44,16 @@
       --primary-border: #1d4ed8;
       --accent-amber: #fbbf24;
       --accent-amber-bg: #29200a;
+      --accent-amber-border: #78350f;
       --accent-green: #34d399;
       --accent-green-bg: #06281e;
       --accent-red: #f87171;
       --accent-red-bg: #2c0f12;
       --accent-purple: #c084fc;
       --accent-purple-bg: #22133a;
+      --accent-teal: #2dd4bf;
+      --accent-teal-bg: #082f2e;
+      --accent-teal-border: #115e59;
       --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
     }
 
@@ -73,7 +81,7 @@
       border-radius: 20px;
       padding: 20px 18px;
       box-shadow: var(--shadow);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .hero-top {
       display: flex;
@@ -90,7 +98,7 @@
     .hero p {
       margin: 0;
       font-size: 0.9rem;
-      opacity: 0.94;
+      opacity: 0.95;
     }
     .hero-meta {
       margin-top: 12px;
@@ -118,21 +126,21 @@
     }
     .theme-btn:active { transform: scale(0.97); }
 
-    /* Beginner Guide */
+    /* Accordion boxes (Guide & Dictionary) */
     .guide-box {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      margin-bottom: 16px;
+      margin-bottom: 12px;
       box-shadow: var(--shadow);
       overflow: hidden;
     }
     .guide-box summary {
       list-style: none;
       cursor: pointer;
-      padding: 14px 16px;
+      padding: 13px 16px;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.93rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -143,11 +151,13 @@
       font-size: 0.78rem;
       color: var(--primary);
       font-weight: 600;
+      white-space: nowrap;
+      margin-left: 8px;
     }
     .guide-content {
       padding: 0 16px 16px;
       border-top: 1px solid var(--border);
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       color: var(--text-sub);
     }
     .guide-grid {
@@ -168,6 +178,26 @@
       font-size: 0.86rem;
     }
 
+    /* Dictionary Grid */
+    .dict-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .dict-item {
+      background: var(--surface-soft);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.83rem;
+    }
+    .dict-term {
+      font-weight: 700;
+      color: var(--primary);
+      display: block;
+      margin-bottom: 2px;
+    }
+
     /* Highlights */
     .highlights-card {
       background: var(--surface);
@@ -175,7 +205,7 @@
       border-left: 5px solid var(--primary);
       border-radius: var(--radius);
       padding: 14px 16px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       box-shadow: var(--shadow);
     }
     .highlights-title {
@@ -197,7 +227,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 14px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
@@ -267,7 +297,7 @@
     .cards {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 14px;
+      gap: 16px;
     }
     .card {
       background: var(--surface);
@@ -301,7 +331,7 @@
       align-items: center;
       gap: 4px;
     }
-    .badge-score-5 { background: var(--accent-amber-bg); color: var(--accent-amber); border: 1px solid rgba(217,119,6,0.3); }
+    .badge-score-5 { background: var(--accent-amber-bg); color: var(--accent-amber); border: 1px solid var(--accent-amber-border); }
     .badge-score-4 { background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border); }
     .badge-score-3 { background: var(--surface-soft); color: var(--text-sub); border: 1px solid var(--border); }
     .badge-cat { background: var(--accent-purple-bg); color: var(--accent-purple); }
@@ -312,18 +342,33 @@
 
     .card-title {
       margin: 0;
-      font-size: 1.08rem;
+      font-size: 1.12rem;
       line-height: 1.4;
       color: var(--text);
     }
-    .card-purpose {
-      font-size: 0.82rem;
-      color: var(--primary);
-      background: var(--primary-soft);
-      padding: 6px 10px;
-      border-radius: 10px;
-      font-weight: 600;
+
+    /* Beginner Use Case (Hero block inside card) */
+    .beginner-box {
+      background: var(--accent-teal-bg);
+      border: 1px solid var(--accent-teal-border);
+      border-left: 4px solid var(--accent-teal);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 0.92rem;
+      color: var(--text);
     }
+    .beginner-box .info-label {
+      color: var(--accent-teal);
+      font-size: 0.8rem;
+      margin-bottom: 4px;
+    }
+    .card-purpose-sub {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 0.78rem;
+      color: var(--text-sub);
+    }
+
     .info-block {
       background: var(--surface-soft);
       border-radius: 12px;
@@ -348,6 +393,45 @@
       color: var(--accent-green);
     }
 
+    /* Per-card Glossary Box */
+    .glossary-box {
+      background: var(--accent-amber-bg);
+      border: 1px solid var(--accent-amber-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+    }
+    .glossary-title {
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: var(--accent-amber);
+      margin-bottom: 6px;
+      display: block;
+    }
+    .glossary-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .glossary-list li {
+      line-height: 1.5;
+      color: var(--text);
+    }
+    .g-term {
+      display: inline-block;
+      background: var(--surface);
+      border: 1px solid var(--accent-amber-border);
+      color: var(--accent-amber);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 1px 7px;
+      border-radius: 6px;
+      margin-right: 6px;
+    }
+
     .tool-tags {
       display: flex;
       flex-wrap: wrap;
@@ -357,7 +441,7 @@
       font-size: 0.76rem;
       background: var(--surface-soft);
       color: var(--text-sub);
-      padding: 2px 8px;
+      padding: 3px 9px;
       border-radius: 6px;
       border: 1px solid var(--border);
     }
@@ -414,7 +498,7 @@
     .btn-bookmark.saved {
       background: var(--accent-amber-bg);
       color: var(--accent-amber);
-      border-color: rgba(217, 119, 6, 0.4);
+      border-color: var(--accent-amber-border);
     }
 
     .empty-state {
@@ -439,7 +523,7 @@
       <div class="hero-top">
         <div>
           <h1>AI最新情報ダイジェスト</h1>
-          <p>X（旧Twitter）の信頼できる公式・開発者アカウントから、初心者でも役立つAI・画像生成・ローカルLLM・ゲーム開発の最新情報だけを毎朝自動厳選しています。</p>
+          <p>X（旧Twitter）の信頼できる公式・開発者アカウントから、初心者でも役立つAI・画像生成・ローカルAI・ゲーム開発の最新情報だけを毎朝厳選し、専門用語の解説付きでまとめています。</p>
         </div>
         <button class="theme-btn" id="themeToggle" type="button">🌙 ダーク</button>
       </div>
@@ -452,29 +536,40 @@
         <span class="guide-toggle-hint">開く / 閉じる</span>
       </summary>
       <div class="guide-content">
-        <p style="margin:10px 0 0;">煽りや宣伝を自動で取り除き、<strong>「何が新しくなったか」「自分のPCでどう試せるか」</strong>だけを日本語でまとめています。まずは上の<strong>★5（重要・即試せる）</strong>からチェックするのがおすすめです。</p>
+        <p style="margin:10px 0 0;">煽りや宣伝を自動で取り除き、各記事に<strong>「🔰 これで何ができる？（初心者向けの用途）」</strong>と<strong>「📖 専門用語のかんたん解説」</strong>を付けています。まずは上の<strong>★5</strong>から見るのがおすすめです。</p>
         <div class="guide-grid">
           <div class="guide-item">
             <strong>⭐ おすすめ度（★3〜★5）</strong>
             ★5：今すぐ試す価値あり／重要な公式発表<br>
             ★4：実測データや手順付きの実践ノウハウ<br>
-            ★3：最新トレンド・OSSリリースの把握用
+            ★3：最新トレンド・便利ツールの把握用
           </div>
           <div class="guide-item">
-            <strong>🎯 再現度（真似しやすさ）</strong>
+            <strong>🎯 真似しやすさ（再現度）</strong>
             高：手順やリンクがあり初心者でも試しやすい<br>
             中：仕組みや設計の参考になる情報<br>
             低：ニュース・動向チェック向け
           </div>
           <div class="guide-item">
-            <strong>📂 カテゴリの用途</strong>
-            公式アプデ＝新機能速報 / ワークフロー事例＝実践手順 / ローカルLLM＝無料ローカル実行 / 画像・動画生成＝ComfyUI等 / セキュリティ＝トラブル対策
+            <strong>📂 カテゴリの使い分け</strong>
+            公式アプデ＝新機能速報 / ワークフロー事例＝実践手順 / ローカルLLM＝無料PC実行 / 画像・動画生成＝ComfyUI等 / セキュリティ＝安全対策
           </div>
           <div class="guide-item">
             <strong>🔖 「あとで試す」機能</strong>
-            気になる記事の「あとで試す」を押すと、このスマホ・PCのブラウザ内に保存され、上のフィルタからまとめて見返せます。
+            気になる記事の「あとで試す」を押すと、このスマホ・PC内に保存され、上のフィルタからまとめて見返せます。
           </div>
         </div>
+      </div>
+    </details>
+
+    <details class="guide-box">
+      <summary>
+        <span>📚 よく出るAI・開発の専門用語辞典（初心者向け）</span>
+        <span class="guide-toggle-hint">開く / 閉じる</span>
+      </summary>
+      <div class="guide-content">
+        <p style="margin:10px 0 0;">ニュースによく登場する定番ワードをかんたんにまとめました（各記事の下にも、その記事専用の用語解説が付いています）。</p>
+        <div class="dict-grid" id="dictGrid"></div>
       </div>
     </details>
 
@@ -491,7 +586,7 @@
           <option value="5">★5のみ（超おすすめ）</option>
           <option value="4">★4以上（実践向け）</option>
         </select>
-        <input id="searchInput" class="search-input" type="search" placeholder="キーワード検索（例: ComfyUI, 無料, 16GB, Qwen...）" />
+        <input id="searchInput" class="search-input" type="search" placeholder="キーワード検索（例: 無料, 画像, 音声, ComfyUI...）" />
       </div>
       <div class="chip-scroll" id="categoryChips"></div>
     </section>
@@ -504,22 +599,50 @@
     <main class="cards" id="cardsContainer"></main>
 
     <footer>
-      自動生成日時: 2026-12-30 12:14 ｜ 毎日自動更新（自動更新）
+      自動生成日時: 2026-12-30 12:34 ｜ 毎日自動更新（自動更新）
     </footer>
   </div>
 
   <script>
-    const REPORTS = [{"id": "2026-12-30", "date": "2026-12-30", "mode": "daily", "highlights": ["AntigravityがWeb/デスクトップ間のリモートファイル閲覧・会話フォーク・インタラクティブMCP機能を含む4つの新アップデートを公開", "ComfyUIを活用した3DプレビューとAIレンダリングによる映像制作ワークフローが紹介される", "複数AIモデルのレビューによるコードバグ検出の検証ブログが公開"], "stats": {"fetched": 66, "analyzed": 9, "adopted": 4}, "items": [{"post_url": "https://x.com/antigravity/status/2138005673271075090", "author": "@antigravity", "posted_date": "2026-12-29", "tools": ["Antigravity", "MCP"], "category": "公式アプデ", "source_type": "公式", "reproducibility": "high", "cost_access": "無料（Antigravity環境）", "practicality_score": 5, "title": "Antigravityが4大新機能をリリース", "summary": "リモートエージェントのファイルビューア強化、Webでの会話フォーク、インタラクティブMCPなど4つの新機能がWebおよびデスクトップ版で利用可能に。", "key_takeaway": "リモート環境とローカルツールの連携が強化され、並行作業やデバッグ効率が向上する。", "action_item": "AntigravityアプリおよびWeb版を最新にアップデートして機能を確認する"}, {"post_url": "https://x.com/antigravity/status/2138005739515846728", "author": "@antigravity", "posted_date": "2026-12-29", "tools": ["Antigravity"], "category": "公式アプデ", "source_type": "公式", "reproducibility": "high", "cost_access": "無料（Antigravity環境）", "practicality_score": 4, "title": "プラグインの同期機能が追加", "summary": "デスクトップとWeb間でマーケットプレイスのプラグインが同期可能に。フック付きプラグインはデスクトップ有効化前にローカルレビューで一時停止される仕様。", "key_takeaway": "マルチデバイス間の環境構築の手間が削減され、セキュリティ面でもローカル確認が入るため安全性が高い。", "action_item": "Antigravityのプラグイン設定を確認し同期機能を有効化する"}, {"post_url": "https://x.com/ComfyUI/status/2138042399016599688", "author": "@ComfyUI", "posted_date": "2026-12-29", "tools": ["ComfyUI"], "category": "ワークフロー事例", "source_type": "原創", "reproducibility": "medium", "cost_access": "無料（ComfyUI環境が必要）", "practicality_score": 4, "title": "ComfyUIと3Dプレビューを組み合わせた映像制作", "summary": "シンプルな3Dでシーンをブロックアウトし、構図を固定した上でComfyUIのAIレンダリングによりグレープレビューを最終ショットへと変換するショートフィルム制作手法。", "key_takeaway": "AI動画/画像生成において、事前に3Dで構図をロックすることで破綻の少ない効率的なショット生成が可能になる。", "action_item": "3DツールとComfyUIを連携したパイプラインの構築を試す"}, {"post_url": "https://x.com/ComfyDevs/status/2138046566820876442", "author": "@ComfyDevs", "posted_date": "2026-12-29", "tools": ["LocalLLM", "OSS"], "category": "セキュリティ注意喚起", "source_type": "原創", "reproducibility": "medium", "cost_access": "無料", "practicality_score": 4, "title": "複数AIラボによるコードレビューの検証", "summary": "人間のレビュアーが承認したPRに対して4つの競合AIラボのモデルで検証を行い、隠れたバグの検出や悪意あるPRの阻止プロセスに関するブログを公開。", "key_takeaway": "人間が見落としたコードの不備を複数の異なるLLMに検証させることで、品質向上と安全性確保に寄与する。", "action_item": "ブログを閲覧しコードレビューパイプラインに複数モデルを導入する手法を確認する"}]}, {"id": "2026-12-29", "date": "2026-12-29", "mode": "daily", "highlights": ["UnslothがQwen4 35Bの最高性能GGUF（Dynamic v3.5）を16GB RAM向けにリリース", "ComfyUIがAIエージェントとAPIノードを組み合わせたアプリモード構築のチュートリアルを公開", "Google Antigravityのモバイルアプリ開発舞台裏が解説され、長時間の自律エージェント運用をサポート"], "stats": {"fetched": 33, "analyzed": 5, "adopted": 3}, "items": [{"post_url": "https://x.com/UnslothAI/status/2137572385423606208", "author": "@UnslothAI", "posted_date": "2026-12-28", "tools": ["LocalLLM", "OSS"], "category": "ローカルLLM", "source_type": "公式", "reproducibility": "high", "cost_access": "無料 / 16GB RAM対応", "practicality_score": 5, "title": "Unsloth Dynamic v3.5 Qwen4 GGUF", "summary": "16GB RAMで動作する最高性能のQwen4 35B GGUF（Unsloth Dynamic v3.5）が公開。Terminal Benchなどで最高性能を記録。", "key_takeaway": "16GB RAMの環境でフルモデルに近い推論長と最高クラスのベンチマーク性能を維持したQwen4 35B GGUFが利用可能になった。", "action_item": "Hugging Face等からGGUFをダウンロードし、16GB以上のRAM環境でロードして検証する。"}, {"post_url": "https://x.com/ComfyUI/status/2137612924307079378", "author": "@ComfyUI", "posted_date": "2026-12-28", "tools": ["ComfyUI"], "category": "ワークフロー事例", "source_type": "公式", "reproducibility": "high", "cost_access": "無料", "practicality_score": 5, "title": "ComfyUI AIエージェントとアプリモード構築", "summary": "複数のAIエージェントとAPIノードを連携させ、ワークフローを誰でも使えるWebアプリへと変換するチュートリアル（Module 6）が公開。", "key_takeaway": "単なる画像生成グラフから、3つのAIエージェントを協調させて多様な出力を得るアプリ化の手法を学べる。", "action_item": "公開されたチュートリアルとワークフローを参照し、APIノードとアプリモードの実装を試す。"}, {"post_url": "https://x.com/antigravity/status/2137356588222460088", "author": "@antigravity", "posted_date": "2026-12-28", "tools": ["Antigravity"], "category": "公式アプデ", "source_type": "公式", "reproducibility": "medium", "cost_access": "公式アプリ", "practicality_score": 4, "title": "Antigravityモバイルアプリの設計舞台裏", "summary": "長時間のタスクを実行するAIエージェントの進捗確認やブロック解除を、モバイルからシームレスに行えるホームビューの設計思想を解説。", "key_takeaway": "長時間のAIエージェント作業において、PCに縛られずモバイルから進捗確認や対応を行えるUI設計手法が示されている。", "action_item": "公式の解説動画やドキュメントを参照し、モバイル環境からのエージェント管理フローを確認する。"}]}, {"id": "2026-12-28", "date": "2026-12-28", "mode": "daily", "highlights": ["Sakana AIが初の公式モバイルアプリ（iOS/Android）を無料配信開始", "Irodori-TTS v5のキャラボイス生成における危険ワードと品質改善の検証データが公開", "Apple Virtualization.frameworkのGoライブラリv4がリリースされ、purego移行で起動速度が約3倍に高速化"], "stats": {"fetched": 28, "analyzed": 25, "adopted": 3}, "items": [{"post_url": "https://x.com/SakanaAILabs/status/2127928209354445249", "author": "@SakanaAILabs", "posted_date": "2026-12-02", "tools": ["Gemini", "OSS"], "category": "公式アプデ", "source_type": "公式", "reproducibility": "high", "cost_access": "無料（iOS / Android対応）", "practicality_score": 5, "title": "Sakana AI初の公式モバイルアプリ配信開始", "summary": "Sakana AI初の公式モバイルアプリ（iOS・Android）が日本・米国を含む複数地域で無料公開された。", "key_takeaway": "公式一次情報に基づく重大なアップデート。モバイル環境から直接アクセス可能。", "action_item": "App StoreまたはGoogle Playからアプリをダウンロードして検証する。"}, {"post_url": "https://x.com/studiomasakaki/status/2137041799189499990", "author": "@studiomasakaki", "posted_date": "2026-12-27", "tools": ["LocalLLM", "OSS"], "category": "ワークフロー事例", "source_type": "原創", "reproducibility": "high", "cost_access": "ローカル環境・無料", "practicality_score": 4, "title": "Irodori-TTS v5の音声生成検証", "summary": "Irodori-TTS v5を用い1000キャラ分の音声を生成。棒読み・音割れを引き起こす危険ワードと対策を考察。", "key_takeaway": "「あらあら系ママ」等のキャラクターボイス生成において、棒読みになりにくいセリフの書き方の知見が得られる。", "action_item": "検証記事を参照し、セリフの書き方と危険ワードを避けたプロンプト構成を試す。"}, {"post_url": "https://x.com/codehex/status/2129716445173215532", "author": "@codehex", "posted_date": "2026-12-06", "tools": ["OSS"], "category": "公式アプデ", "source_type": "公式", "reproducibility": "high", "cost_access": "オープンソース（無料）", "practicality_score": 4, "title": "Apple Virtualization用Goライブラリv4", "summary": "Apple Virtualization.frameworkのGoライブラリがv4にアップデート。purego移行で起動時間が16秒から5.6秒に短縮。", "key_takeaway": "puregoへの移行により約3倍の高速化を達成。vmnet対応やカスタムVirtioデバイスにも対応。", "action_item": "GitHubのリリースを確認し、プロジェクトの依存関係をv4にアップデートする。"}]}];
+    const REPORTS = [{"id": "2026-12-30", "date": "2026-12-30", "mode": "daily", "highlights": ["AntigravityがWeb/デスクトップ間のリモートファイル閲覧・会話フォーク・インタラクティブMCP機能を含む4つの新アップデートを公開", "ComfyUIを活用した3DプレビューとAIレンダリングによる映像制作ワークフローが紹介される", "複数AIモデルのレビューによるコードバグ検出の検証ブログが公開"], "stats": {"fetched": 66, "analyzed": 9, "adopted": 4}, "items": [{"post_url": "https://x.com/antigravity/status/2138005673271075090", "author": "@antigravity", "posted_date": "2026-12-29", "tools": ["Antigravity", "MCP"], "category": "公式アプデ", "source_type": "公式", "reproducibility": "high", "cost_access": "無料（Antigravity環境）", "practicality_score": 5, "title": "Antigravityが4大新機能をリリース", "summary": "リモートエージェントのファイルビューア強化、Webでの会話フォーク、インタラクティブMCPなど4つの新機能がWebおよびデスクトップ版で利用可能に。", "key_takeaway": "リモート環境とローカルツールの連携が強化され、並行作業やデバッグ効率が向上する。", "action_item": "AntigravityアプリおよびWeb版を最新にアップデートして機能を確認する", "beginner_use_case": "Antigravityで『別案を分岐して試す』『ブラウザからPC側のファイルを見る』など4つの便利機能が追加され、AIとの共同作業がより快適になります。", "glossary": [{"term": "MCP", "meaning": "AIと外部ツール（ファイル・ブラウザ・アプリ等）を標準ルールでつなぐ拡張の仕組み。"}, {"term": "会話フォーク", "meaning": "やり取りの途中から枝分かれさせて、元の会話を壊さずに別パターンを試せる機能。"}, {"term": "リモートファイルビューア", "meaning": "別のPCやサーバーにあるソースコードや資料を、画面越しにそのまま確認できる機能。"}]}, {"post_url": "https://x.com/antigravity/status/2138005739515846728", "author": "@antigravity", "posted_date": "2026-12-29", "tools": ["Antigravity"], "category": "公式アプデ", "source_type": "公式", "reproducibility": "high", "cost_access": "無料（Antigravity環境）", "practicality_score": 4, "title": "プラグインの同期機能が追加", "summary": "デスクトップとWeb間でマーケットプレイスのプラグインが同期可能に。フック付きプラグインはデスクトップ有効化前にローカルレビューで一時停止される仕様。", "key_takeaway": "マルチデバイス間の環境構築の手間が削減され、セキュリティ面でもローカル確認が入るため安全性が高い。", "action_item": "Antigravityのプラグイン設定を確認し同期機能を有効化する", "beginner_use_case": "PC版とWeb版の間でAIの拡張機能（プラグイン）が自動同期されるようになり、毎回入れ直す手間が省けます。安全確認機能付きで初心者も安心です。", "glossary": [{"term": "プラグイン", "meaning": "アプリに後から新しい機能を追加できる拡張パーツ。"}, {"term": "フック（Hook）", "meaning": "特定の操作の前後で自動的に処理やコマンドを割り込ませて実行する仕組み。"}, {"term": "ローカルレビュー", "meaning": "危険な処理が勝手に動かないよう、自分のPC側で事前に内容を確認・許可する安全対策。"}]}, {"post_url": "https://x.com/ComfyUI/status/2138042399016599688", "author": "@ComfyUI", "posted_date": "2026-12-29", "tools": ["ComfyUI"], "category": "ワークフロー事例", "source_type": "原創", "reproducibility": "medium", "cost_access": "無料（ComfyUI環境が必要）", "practicality_score": 4, "title": "ComfyUIと3Dプレビューを組み合わせた映像制作", "summary": "シンプルな3Dでシーンをブロックアウトし、構図を固定した上でComfyUIのAIレンダリングによりグレープレビューを最終ショットへと変換するショートフィルム制作手法。", "key_takeaway": "AI動画/画像生成において、事前に3Dで構図をロックすることで破綻の少ない効率的なショット生成が可能になる。", "action_item": "3DツールとComfyUIを連携したパイプラインの構築を試す", "beginner_use_case": "AI動画・画像で『構図やカメラアングルが毎回ズレる』悩みを解決する制作テク。簡単な3D下絵を作ることで、狙い通りの映像を安定して作れるようになります。", "glossary": [{"term": "ブロックアウト", "meaning": "四角や丸などの単純な3D図形で、背景やキャラの配置・構図だけを大まかに決める下書き作業。"}, {"term": "AIレンダリング", "meaning": "下書きやラフな3D映像をもとに、AIが光・質感・ディテールを描き込んで完成映像にすること。"}, {"term": "グレープレビュー", "meaning": "色や模様をつける前の、灰色一色のシンプルな3D確認映像。"}]}, {"post_url": "https://x.com/ComfyDevs/status/2138046566820876442", "author": "@ComfyDevs", "posted_date": "2026-12-29", "tools": ["LocalLLM", "OSS"], "category": "セキュリティ注意喚起", "source_type": "原創", "reproducibility": "medium", "cost_access": "無料", "practicality_score": 4, "title": "複数AIラボによるコードレビューの検証", "summary": "人間のレビュアーが承認したPRに対して4つの競合AIラボのモデルで検証を行い、隠れたバグの検出や悪意あるPRの阻止プロセスに関するブログを公開。", "key_takeaway": "人間が見落としたコードの不備を複数の異なるLLMに検証させることで、品質向上と安全性確保に寄与する。", "action_item": "ブログを閲覧しコードレビューパイプラインに複数モデルを導入する手法を確認する", "beginner_use_case": "人間が見落としがちなプログラムのミスや危険なコードを、複数のAIにチェックさせる安全対策の実例。AI開発のセキュリティや品質管理に興味がある人向けです。", "glossary": [{"term": "PR（プルリクエスト）", "meaning": "プログラムの変更内容をチームや管理者に提出し、取り込む前に確認してもらう仕組み。"}, {"term": "コードレビュー", "meaning": "書かれたプログラムにバグや危険な処理がないか、第三者（人間やAI）が点検すること。"}, {"term": "LLM", "meaning": "大規模言語モデル（GeminiやChatGPTなど、文章やコードを理解・生成するAIの総称）。"}]}]}, {"id": "2026-12-29", "date": "2026-12-29", "mode": "daily", "highlights": ["UnslothがQwen4 35Bの最高性能GGUF（Dynamic v3.5）を16GB RAM向けにリリース", "ComfyUIがAIエージェントとAPIノードを組み合わせたアプリモード構築のチュートリアルを公開", "Google Antigravityのモバイルアプリ開発舞台裏が解説され、長時間の自律エージェント運用をサポート"], "stats": {"fetched": 33, "analyzed": 5, "adopted": 3}, "items": [{"post_url": "https://x.com/UnslothAI/status/2137572385423606208", "author": "@UnslothAI", "posted_date": "2026-12-28", "tools": ["LocalLLM", "OSS"], "category": "ローカルLLM", "source_type": "公式", "reproducibility": "high", "cost_access": "無料 / 16GB RAM対応", "practicality_score": 5, "title": "Unsloth Dynamic v3.5 Qwen4 GGUF", "summary": "16GB RAMで動作する最高性能のQwen4 35B GGUF（Unsloth Dynamic v3.5）が公開。Terminal Benchなどで最高性能を記録。", "key_takeaway": "16GB RAMの環境でフルモデルに近い推論長と最高クラスのベンチマーク性能を維持したQwen4 35B GGUFが利用可能になった。", "action_item": "Hugging Face等からGGUFをダウンロードし、16GB以上のRAM環境でロードして検証する。", "beginner_use_case": "メモリ16GBの一般的なPCでも、最新クラスの高性能AI（Qwen4）を無料・オフラインで動かせるようになります。月額課金なしで強いAIを使いたい人におすすめです。", "glossary": [{"term": "GGUF", "meaning": "高性能なAIを普通のパソコンでも動かせるように軽量化・圧縮したファイル形式。"}, {"term": "Unsloth", "meaning": "AIモデルを品質を落とさず軽く・速く動くように最適化する人気の無料ツール群。"}, {"term": "Qwen4 35B", "meaning": "Alibabaが公開している高性能AIモデル。35Bは賢さの規模（350億パラメータ）を表す。"}, {"term": "16GB RAM", "meaning": "パソコンの作業用メモリ容量。16GB対応なら高価な専用マシンなしでも試しやすい。"}]}, {"post_url": "https://x.com/ComfyUI/status/2137612924307079378", "author": "@ComfyUI", "posted_date": "2026-12-28", "tools": ["ComfyUI"], "category": "ワークフロー事例", "source_type": "公式", "reproducibility": "high", "cost_access": "無料", "practicality_score": 5, "title": "ComfyUI AIエージェントとアプリモード構築", "summary": "複数のAIエージェントとAPIノードを連携させ、ワークフローを誰でも使えるWebアプリへと変換するチュートリアル（Module 6）が公開。", "key_takeaway": "単なる画像生成グラフから、3つのAIエージェントを協調させて多様な出力を得るアプリ化の手法を学べる。", "action_item": "公開されたチュートリアルとワークフローを参照し、APIノードとアプリモードの実装を試す。", "beginner_use_case": "複雑な画像生成の設定画面を、ボタン操作だけで使える『自分専用のWebアプリ』に変える手順を学べます。AIイラストや作業自動化を簡単に使い回したい人向けです。", "glossary": [{"term": "ComfyUI", "meaning": "ブロックを線でつないで画像・動画生成を細かく自動化できる定番の無料AIツール。"}, {"term": "AIエージェント", "meaning": "指示を出すと自分で手順を考えて複数ステップの作業をこなしてくれる自律型AI。"}, {"term": "APIノード", "meaning": "ComfyUIの画面内から外部AIサービス（Gemini等）を呼び出して連携できる部品。"}, {"term": "アプリモード", "meaning": "複雑な設定画面を隠し、シンプルな入力欄と実行ボタンだけで使えるようにする機能。"}]}, {"post_url": "https://x.com/antigravity/status/2137356588222460088", "author": "@antigravity", "posted_date": "2026-12-28", "tools": ["Antigravity"], "category": "公式アプデ", "source_type": "公式", "reproducibility": "medium", "cost_access": "公式アプリ", "practicality_score": 4, "title": "Antigravityモバイルアプリの設計舞台裏", "summary": "長時間のタスクを実行するAIエージェントの進捗確認やブロック解除を、モバイルからシームレスに行えるホームビューの設計思想を解説。", "key_takeaway": "長時間のAIエージェント作業において、PCに縛られずモバイルから進捗確認や対応を行えるUI設計手法が示されている。", "action_item": "公式の解説動画やドキュメントを参照し、モバイル環境からのエージェント管理フローを確認する。", "beginner_use_case": "PCに任せている時間のかかるAI作業の進捗を、外出先からスマホで確認・承認できるようになる仕組みの紹介です。AIに作業を任せて放置したい人向けです。", "glossary": [{"term": "Antigravity", "meaning": "Google系のAI開発環境。コード作成や調査などを自律的に進めるエージェント機能を持つ。"}, {"term": "ブロック解除", "meaning": "AIが途中で「これを実行していい？」と確認待ちになった状態を、ユーザーが許可して再開すること。"}, {"term": "ホームビュー", "meaning": "動いている複数のAI作業の進み具合をひと目で確認できるトップ画面。"}]}]}, {"id": "2026-12-28", "date": "2026-12-28", "mode": "daily", "highlights": ["Sakana AIが初の公式モバイルアプリ（iOS/Android）を無料配信開始", "Irodori-TTS v5のキャラボイス生成における危険ワードと品質改善の検証データが公開", "Apple Virtualization.frameworkのGoライブラリv4がリリースされ、purego移行で起動速度が約3倍に高速化"], "stats": {"fetched": 28, "analyzed": 25, "adopted": 3}, "items": [{"post_url": "https://x.com/SakanaAILabs/status/2127928209354445249", "author": "@SakanaAILabs", "posted_date": "2026-12-02", "tools": ["Gemini", "OSS"], "category": "公式アプデ", "source_type": "公式", "reproducibility": "high", "cost_access": "無料（iOS / Android対応）", "practicality_score": 5, "title": "Sakana AI初の公式モバイルアプリ配信開始", "summary": "Sakana AI初の公式モバイルアプリ（iOS・Android）が日本・米国を含む複数地域で無料公開された。", "key_takeaway": "公式一次情報に基づく重大なアップデート。モバイル環境から直接アクセス可能。", "action_item": "App StoreまたはGoogle Playからアプリをダウンロードして検証する。", "beginner_use_case": "スマホから無料で最新のAIチャットを手軽に試せます。PCがなくても日本発の注目AI企業（Sakana AI）の技術を体験したい人におすすめです。", "glossary": [{"term": "Sakana AI", "meaning": "東京を拠点とする注目AI企業。複数のAIを組み合わせる独自技術で知られる。"}, {"term": "一次情報", "meaning": "まとめ記事ではなく、公式アカウントなど発表元から直接出た信頼性の高い情報。"}]}, {"post_url": "https://x.com/studiomasakaki/status/2137041799189499990", "author": "@studiomasakaki", "posted_date": "2026-12-27", "tools": ["LocalLLM", "OSS"], "category": "ワークフロー事例", "source_type": "原創", "reproducibility": "high", "cost_access": "ローカル環境・無料", "practicality_score": 4, "title": "Irodori-TTS v5の音声生成検証", "summary": "Irodori-TTS v5を用い1000キャラ分の音声を生成。棒読み・音割れを引き起こす危険ワードと対策を考察。", "key_takeaway": "「あらあら系ママ」等のキャラクターボイス生成において、棒読みになりにくいセリフの書き方の知見が得られる。", "action_item": "検証記事を参照し、セリフの書き方と危険ワードを避けたプロンプト構成を試す。", "beginner_use_case": "ゲームや動画のキャラ音声をAIで自動生成したい人向け。棒読みや音割れを避けて自然な演技に近づけるセリフの書き方が分かります。", "glossary": [{"term": "TTS（Text-to-Speech）", "meaning": "入力した文章をAIが自然な人の声で読み上げて音声ファイルにする技術。"}, {"term": "Irodori-TTS", "meaning": "日本語のキャラクター音声を自分のPCで無料生成できるオープンソース音声合成AI。"}, {"term": "ローカル環境", "meaning": "クラウドに課金せず、自分のパソコンの性能を使って無料で動かす仕組み。"}]}, {"post_url": "https://x.com/codehex/status/2129716445173215532", "author": "@codehex", "posted_date": "2026-12-06", "tools": ["OSS"], "category": "公式アプデ", "source_type": "公式", "reproducibility": "high", "cost_access": "オープンソース（無料）", "practicality_score": 4, "title": "Apple Virtualization用Goライブラリv4", "summary": "Apple Virtualization.frameworkのGoライブラリがv4にアップデート。purego移行で起動時間が16秒から5.6秒に短縮。", "key_takeaway": "puregoへの移行により約3倍の高速化を達成。vmnet対応やカスタムVirtioデバイスにも対応。", "action_item": "GitHubのリリースを確認し、プロジェクトの依存関係をv4にアップデートする。", "beginner_use_case": "Mac上で仮想マシン（別OSの実験環境）を高速に起動したい開発者向け。起動時間が約3分の1に短縮され、開発テストが快適になります。", "glossary": [{"term": "Virtualization.framework", "meaning": "Macの中でLinuxなどの別OSを安全に動かすためのApple公式の仮想化機能。"}, {"term": "Goライブラリ", "meaning": "Go言語でアプリを作るときに便利な機能をまとめて再利用できる部品集。"}, {"term": "purego", "meaning": "複雑なC言語連携を省き、Go言語だけで高速・シンプルにOS機能を呼び出す仕組み。"}]}]}];
 
     const CATEGORY_PURPOSE = {
       "公式アプデ": "📢 公式の新機能・新モデル発表（一次情報で安心）",
       "ワークフロー事例": "🛠️ そのまま真似して作業を効率化できる実践手順",
-      "Skill/MCP": "🔌 AIエージェントに機能を追加する連携ツール",
-      "画像・動画生成": "🎨 ComfyUI・イラスト・動画・音声制作のテクニック",
+      "Skill/MCP": "🔌 AIに新しい道具・連携機能を追加する拡張ツール",
+      "画像・動画生成": "🎨 イラスト・動画・音声制作の最新テクニック",
       "ローカルLLM": "💻 自分のPCで無料・オフライン動作するAIモデル情報",
       "ゲーム開発OSS": "🎮 インディーゲーム制作に使える無料ツール・技術",
-      "セキュリティ注意喚起": "⚠️ アカウント保護やトラブル回避のための重要情報"
+      "セキュリティ注意喚起": "⚠️ アカウント保護やバグ・トラブル回避のための重要情報"
     };
+
+    const TOOL_LABELS = {
+      "LocalLLM": "LocalLLM（PCで動かす無料AI）",
+      "OSS": "OSS（無料公開ツール）",
+      "MCP": "MCP（AI外部連携）",
+      "ComfyUI": "ComfyUI（画像・動画生成）",
+      "Antigravity": "Antigravity（AI開発環境）",
+      "Gemini": "Gemini（GoogleのAI）",
+      "Muse": "Muse（クリエイティブAI）"
+    };
+
+    const COMMON_GLOSSARY = [
+      { term: "OSS（オープンソース）", keys: ["oss", "オープンソース"], meaning: "プログラムの中身が公開されており、誰でも無料・自由に使えるソフトウェアやAIのこと。" },
+      { term: "ローカルLLM", keys: ["localllm", "ローカルllm", "ローカルai"], meaning: "ChatGPTのような文章AIを、クラウド課金なしで自分のパソコン上で直接動かす仕組み。" },
+      { term: "GGUF", keys: ["gguf"], meaning: "大きなAIを普通のパソコンでも動くように軽量化・圧縮した定番ファイル形式。" },
+      { term: "VRAM / RAM", keys: ["vram", "16gb ram", "ram"], meaning: "AIを動かすための作業机の広さ。VRAMはグラボ用メモリ、RAMはPC本体のメモリ。" },
+      { term: "MCP", keys: ["mcp"], meaning: "AIにファイル操作・ブラウザ・アプリなどの外部ツールを標準ルールで繋ぐための拡張規格。" },
+      { term: "ComfyUI", keys: ["comfyui"], meaning: "機能ブロックを線でつないで、AI画像や動画を細かく自動生成できる定番の無料ツール。" },
+      { term: "Antigravity", keys: ["antigravity"], meaning: "Google系のAI開発環境。調査やプログラミングを自律的に進めてくれるエージェント機能を持つ。" },
+      { term: "AIエージェント", keys: ["aiエージェント", "自律エージェント"], meaning: "1回の指示で「調べる→作る→確認する」まで複数ステップを自動でこなすAI。" },
+      { term: "TTS（音声合成）", keys: ["tts"], meaning: "入力したセリフや文章を、AIが自然な人の声で読み上げて音声データにする技術。" },
+      { term: "LoRA", keys: ["lora"], meaning: "AI画像や文章モデルに「特定の画風やキャラ」を追加学習させる軽量パーツ。" },
+      { term: "量子化", keys: ["量子化"], meaning: "AIの賢さをなるべく落とさずにデータサイズを軽くし、安いPCでも動くようにする技術。" },
+      { term: "PR（プルリクエスト）", keys: ["pr", "プルリクエスト"], meaning: "プログラムの変更内容を提出し、取り込む前にミスがないか確認してもらう仕組み。" },
+      { term: "会話フォーク", keys: ["フォーク"], meaning: "AIとの会話の途中から枝分かれさせて、元の流れを壊さずに別案を試せる機能。" },
+      { term: "プラグイン / フック", keys: ["プラグイン", "フック"], meaning: "プラグインは後付けの拡張機能、フックは特定操作の前後で自動処理を割り込ませる仕組み。" },
+      { term: "GitHub", keys: ["github"], meaning: "世界中の開発者がプログラムや無料AIツールを公開・共有している定番サイト。" }
+    ];
 
     const REPRO_LABEL = {
       high: { text: "真似しやすさ：高", cls: "badge-repro-high" },
@@ -539,7 +662,6 @@
       bookmarks: new Set(JSON.parse(localStorage.getItem(BOOKMARK_KEY) || "[]"))
     };
 
-    // Theme init
     function applyTheme(theme) {
       document.documentElement.setAttribute("data-theme", theme);
       const btn = document.getElementById("themeToggle");
@@ -573,7 +695,49 @@
         .replace(/"/g, "&quot;");
     }
 
+    function buildItemGlossary(it) {
+      const list = [];
+      const seen = new Set();
+
+      // 1) 記事固有の用語解説を優先
+      (it.glossary || []).forEach((g) => {
+        if (!g || !g.term || !g.meaning) return;
+        const key = g.term.toLowerCase();
+        if (!seen.has(key)) {
+          seen.add(key);
+          list.push({ term: g.term, meaning: g.meaning });
+        }
+      });
+
+      // 2) 本文・タグに出てくる共通専門用語で、まだ解説がないものを自動補完（合計最大5語）
+      const hay = [
+        it.title, it.summary, it.key_takeaway, it.action_item, it.cost_access, ...(it.tools || [])
+      ].join(" ").toLowerCase();
+
+      for (const cg of COMMON_GLOSSARY) {
+        if (list.length >= 5) break;
+        const alreadyCovered = [...seen].some((s) =>
+          cg.keys.some((k) => s.includes(k) || k.includes(s))
+        );
+        if (alreadyCovered) continue;
+        if (cg.keys.some((k) => hay.includes(k))) {
+          seen.add(cg.term.toLowerCase());
+          list.push({ term: cg.term, meaning: cg.meaning });
+        }
+      }
+      return list;
+    }
+
     function initControls() {
+      // Populate dictionary
+      const dictGrid = document.getElementById("dictGrid");
+      dictGrid.innerHTML = COMMON_GLOSSARY.map((g) => `
+        <div class="dict-item">
+          <span class="dict-term">${escapeHtml(g.term)}</span>
+          ${escapeHtml(g.meaning)}
+        </div>
+      `).join("");
+
       const dateSelect = document.getElementById("dateSelect");
       const totalItems = REPORTS.reduce((sum, r) => sum + r.items.length, 0);
 
@@ -628,7 +792,6 @@
         chipWrap.appendChild(btn);
       });
 
-      // Hero meta
       const heroMeta = document.getElementById("heroMeta");
       const latestDate = REPORTS.length ? REPORTS[0].date : "未収集";
       heroMeta.innerHTML = `
@@ -653,7 +816,6 @@
         }
       }
 
-      // Highlights
       const hlBox = document.getElementById("highlightsBox");
       const hlList = document.getElementById("highlightsList");
       const highlights = activeReport ? activeReport.highlights : (REPORTS[0] ? REPORTS[0].highlights : []);
@@ -669,9 +831,10 @@
         if (it.practicality_score < state.minScore) return false;
         if (state.onlyBookmarks && !state.bookmarks.has(it.post_url)) return false;
         if (state.query) {
+          const glossText = (it.glossary || []).map((g) => `${g.term} ${g.meaning}`).join(" ");
           const hay = [
-            it.title, it.summary, it.key_takeaway, it.action_item,
-            it.author, it.category, it.cost_access, ...(it.tools || [])
+            it.title, it.beginner_use_case, it.summary, it.key_takeaway, it.action_item,
+            it.author, it.category, it.cost_access, glossText, ...(it.tools || [])
           ].join(" ").toLowerCase();
           if (!hay.includes(state.query)) return false;
         }
@@ -700,8 +863,13 @@
         const catCls = it.category === "セキュリティ注意喚起" ? "badge-sec" : "badge-cat";
         const repro = REPRO_LABEL[it.reproducibility] || REPRO_LABEL.medium;
         const purposeText = CATEGORY_PURPOSE[it.category] || "💡 実用的なAI・開発トピック";
+        const beginnerText = (it.beginner_use_case && it.beginner_use_case.trim()) ? it.beginner_use_case : purposeText;
         const isSaved = state.bookmarks.has(it.post_url);
-        const toolsHtml = (it.tools || []).map((t) => `<span class="tool-tag">#${escapeHtml(t)}</span>`).join("");
+        const toolsHtml = (it.tools || []).map((t) => {
+          const label = TOOL_LABELS[t] || t;
+          return `<span class="tool-tag">#${escapeHtml(label)}</span>`;
+        }).join("");
+        const glossaryItems = buildItemGlossary(it);
 
         return `
           <article class="card">
@@ -715,7 +883,12 @@
             </div>
 
             <h2 class="card-title">${escapeHtml(it.title)}</h2>
-            <div class="card-purpose">${escapeHtml(purposeText)}</div>
+
+            <div class="beginner-box">
+              <span class="info-label">🔰 これで何ができる？（初心者向けの用途）</span>
+              <div>${escapeHtml(beginnerText)}</div>
+              <span class="card-purpose-sub">${escapeHtml(purposeText)}</span>
+            </div>
 
             <div class="info-block">
               <span class="info-label">📝 ひとことで言うと（要約）</span>
@@ -731,6 +904,17 @@
               <div class="action-block">
                 <span class="info-label">🚀 まずやってみること（おすすめアクション）</span>
                 ${escapeHtml(it.action_item)}
+              </div>
+            ` : ""}
+
+            ${glossaryItems.length ? `
+              <div class="glossary-box">
+                <span class="glossary-title">📖 この記事に出てくる専門用語のかんたん解説</span>
+                <ul class="glossary-list">
+                  ${glossaryItems.map((g) => `
+                    <li><span class="g-term">${escapeHtml(g.term)}</span>${escapeHtml(g.meaning)}</li>
+                  `).join("")}
+                </ul>
               </div>
             ` : ""}
 
